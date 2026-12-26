@@ -141,7 +141,22 @@
     <a href="{{ url_for('shop') }}" class="mp-contact">Shop <span aria-hidden="true" class="pill-dot"></span></a>
   </div>
 </nav>
+<!-- ======================================================== C2 CHAT ASSISTANT -->
+<button type="button" id="c2-open" class="c2-open ir y0" data-beat="1000" aria-expanded="false" aria-controls="c2">Ask C2 <span aria-hidden="true" class="pill-dot"></span></button>
+<section id="c2" aria-label="C2, the Lost Maniac assistant" aria-hidden="true" inert data-lenis-prevent>
+  <header class="c2-hd"><p><strong>C2</strong> Lost Maniac assistant</p><button type="button" id="c2-close" aria-label="Close the assistant"><span aria-hidden="true">&times;</span></button></header>
+  <div id="c2-log" role="log" aria-live="polite"></div>
+  <div class="c2-chips">
+    <button type="button" data-ask="What do you have and how much is it?">Prices</button>
+    <button type="button" data-ask="What sizes do the hoodies come in?">Hoodie sizes</button>
+    <button type="button" data-ask="Which piece is the heaviest?">Heaviest</button>
+    <button type="button" data-ask="What should I wear together?">Build a fit</button>
+  </div>
+  <form id="c2-form" autocomplete="off"><label class="sr-only" for="c2-input">Your question</label><input id="c2-input" type="text" maxlength="200" placeholder="Ask about a piece, size or shipping" enterkeyhint="send"><button type="submit">Send</button></form>
+</section>
 <noscript><p style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#000"><a href="{{ url_for('shop') }}" style="color:#fff;text-decoration:underline">Enter the Lost Maniac store</a></p></noscript>
 <script type="module" src="{{ url_for('static', filename='intro.js') }}"></script>
+<script src="{{ url_for('static', filename='data.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='chat.js') }}"></script>
 </body>
 </html>

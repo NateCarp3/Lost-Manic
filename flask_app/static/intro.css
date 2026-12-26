@@ -197,3 +197,35 @@ main{display:contents}
 .cta .pill-dot{border-color:currentColor}
 .skip{position:fixed;left:50%;bottom:14px;z-index:20;translate:-50% 0;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--copy-ink);pointer-events:auto;padding:8px 12px}
 @media (hover:hover){.skip:hover{color:#fff}}
+
+/* ============================================================ C2 chat assistant */
+.c2-open{position:fixed;right:24px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 28px;border-radius:24px;background:var(--red);color:#fff;font-family:var(--font-sans);font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:opacity 1100ms var(--ease-expo),background-color 300ms var(--ease-css),color 300ms var(--ease-css)}
+.c2-open .pill-dot{border-color:currentColor}
+@media (hover:hover){.c2-open:hover{background:#fff;color:#000}}
+#c2{position:fixed;right:24px;bottom:78px;z-index:45;display:flex;flex-direction:column;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100dvh - 170px));background:rgba(8,8,9,.94);border:1px solid rgba(255,255,255,.18);border-radius:18px;overflow:hidden;color:var(--ink);font-family:var(--font-sans);opacity:0;transform:translate3d(0,14px,0);pointer-events:none;transition:opacity 500ms var(--ease-expo),transform 500ms var(--ease-expo);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#c2.open{opacity:1;transform:none;pointer-events:auto}
+#c2 *{user-select:text;-webkit-user-select:text}
+.c2-hd{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 18px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--copy-ink)}
+.c2-hd strong{margin-right:8px;font-family:var(--font-display);font-weight:900;font-size:14px;letter-spacing:0;color:#fff}
+#c2-close{width:44px;height:44px;font-size:22px;line-height:1;cursor:pointer}
+#c2-log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 6px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.c2-msg{max-width:88%;font-size:14px;line-height:1.5}
+.c2-msg p{padding:10px 14px;border-radius:14px;white-space:pre-line}
+.c2-msg.c2 p{background:rgba(255,255,255,.09);border-top-left-radius:4px}
+.c2-msg.you{align-self:flex-end}
+.c2-msg.you p{background:var(--red);color:#fff;border-top-right-radius:4px}
+.c2-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.c2-links a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.3);border-radius:16px;font-size:12px}
+@media (hover:hover){.c2-links a:hover{background:#fff;color:#000}}
+.c2-chips{display:flex;gap:6px;padding:8px 16px;overflow-x:auto;scrollbar-width:none}
+.c2-chips button{flex:none;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:16px;font-size:12px;color:var(--copy-ink);cursor:pointer}
+@media (hover:hover){.c2-chips button:hover{color:#fff;border-color:#fff}}
+#c2-form{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#c2-input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:transparent;color:#fff;font:inherit;font-size:16px}
+#c2-input::placeholder{color:#9a9da3}
+#c2-input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#c2-form button{height:44px;padding:0 18px;border-radius:22px;background:#fff;color:#000;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+@media (max-width:767.98px){
+  .c2-open{right:16px;top:84px;bottom:auto;min-height:44px;padding:0 20px}
+  #c2{right:16px;top:138px;bottom:auto;height:min(520px,calc(100dvh - 154px))}
+}

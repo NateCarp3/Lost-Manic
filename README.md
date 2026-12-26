@@ -20,6 +20,7 @@ Then open http://127.0.0.1:5000
 ## Pages
 
 - `/` is the intro page (`templates/intro.html`, `static/intro.css`, `static/intro.js`). It is built on the GetLayers template Laocoön, with the Lost Maniac logo extruded in 3D in place of the statue. three.js and Lenis are served from `static/vendor/`.
+- The intro's **Ask C2** button opens a chat assistant (`static/chat.js`). It answers from the catalogue in `static/data.js` by keyword matching, in the browser, with no outside service.
 - `/shop` is the store (`templates/index.html`).
 
 ## Hosting
