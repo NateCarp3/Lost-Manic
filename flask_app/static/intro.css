@@ -29,7 +29,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 /* Reduced motion: react-spring's skipAnimation — every spring jumps to its end state. */
 html.rm *,html.rm *::before,html.rm *::after{transition-duration:0s!important;transition-delay:0s!important}
 
-#story{min-height:900vh}
+#story{min-height:960vh}
+#veil{pointer-events:none;position:fixed;inset:0;z-index:80;background:#fff;opacity:0}
 
 /* ============================================================ loader */
 #loader{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:var(--stage)}

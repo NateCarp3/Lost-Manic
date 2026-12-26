@@ -106,19 +106,38 @@ const dotTop = (s, i) => {
 
 let target = 0, current = 0;
 const listeners = new Set();
+
+// The story runs over the page's scroll minus a short tail. Scrolling on through the tail fades
+// the stage to white and carries on into the store.
+const tailLength = () => document.documentElement.scrollHeight * 0.0625; // 60vh of the 960vh page
+const storyMax = () => document.documentElement.scrollHeight - window.innerHeight - tailLength();
+const veilEl = document.getElementById("veil");
+const storeUrl = document.querySelector(".cta").href;
+let leaving = false;
+const leaveCheck = (maxScroll) => {
+  const t = Math.max(0, Math.min(1, (window.scrollY - maxScroll) / tailLength()));
+  veilEl.style.opacity = leaving ? 1 : t;
+  if (t >= 0.97 && !leaving) { leaving = true; window.location.href = storeUrl; }
+};
+// Coming back with the browser's Back button: land on the last chapter, not on the white veil.
+window.addEventListener("pageshow", (e) => {
+  if (!e.persisted) return;
+  leaving = false;
+  window.scrollTo(0, storyMax() * 0.94);
+});
 const tick = () => {
   requestAnimationFrame(tick);
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  target = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+  const maxScroll = storyMax();
+  target = maxScroll > 0 ? Math.min(1, window.scrollY / maxScroll) : 0;
   current += (target - current) * 0.025;
+  leaveCheck(maxScroll);
   listeners.forEach((fn) => fn(current));
 };
 requestAnimationFrame(tick);
 const story = { get target() { return target; }, get current() { return current; } };
 
 const scrollToStory = (index) => {
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const targetY = maxScroll * (NAV_TARGETS[index] ?? 0);
+  const targetY = storyMax() * (NAV_TARGETS[index] ?? 0);
   if (lenis) lenis.scrollTo(targetY);
   else window.scrollTo({ top: targetY, behavior: "smooth" });
 };
