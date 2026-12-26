@@ -17,4 +17,8 @@ Then open http://127.0.0.1:5000
 - `flask_app/static/data.js` lists the products, prices, sizes and Shopify variant ids, copied from lostmaniac.com on 26 Dec 2026.
 - `flask_app/static/img/` holds the product cut-outs and the train video.
 
+## Hosting
+
+Render runs this as a free web service: it installs `requirements.txt` and starts `gunicorn server:app`. Keep `requirements.txt` in step with the `Pipfile`.
+
 Checkout sends the bag to the cart on www.lostmaniac.com. The email sign-up does not send anything yet.
