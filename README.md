@@ -1,0 +1,20 @@
+# Lost Maniac
+
+The redesigned Lost Maniac store, laid out on the GetLayers "Kade" template.
+
+## Run it
+
+    pipenv install
+    pipenv shell
+    python server.py
+
+Then open http://127.0.0.1:5000
+
+## Where things are
+
+- `flask_app/templates/index.html` is the page.
+- `flask_app/static/style.css` holds the look, `app.js` the behavior.
+- `flask_app/static/data.js` lists the products, prices, sizes and Shopify variant ids, copied from lostmaniac.com on 26 Dec 2026.
+- `flask_app/static/img/` holds the product cut-outs and the train video.
+
+Checkout sends the bag to the cart on www.lostmaniac.com. The email sign-up does not send anything yet.
