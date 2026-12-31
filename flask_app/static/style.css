@@ -27,7 +27,7 @@ header.top nav a:hover,.bagbtn:hover{color:var(--yellow)}
 /* line-up */
 #lineup{position:relative;height:calc(100svh - var(--head));min-height:520px;max-height:1000px;display:flex;flex-direction:column;overflow:clip}
 .stage{position:relative;flex:1;overflow:clip}
-.mark{position:absolute;left:58%;top:47%;width:min(118vh,96vw);transform:translate(-50%,-50%);fill:var(--red)}
+.mark{position:absolute;left:var(--m);top:4%;height:40%;width:auto;max-width:38vw;fill:var(--red)}
 .look{position:absolute;bottom:-4%;left:0;height:55%;display:block;transition:transform .8s var(--ease),height .8s var(--ease),opacity .35s;will-change:transform}
 .look img{height:100%;width:auto;max-width:none;transform:translateX(-50%);filter:grayscale(1);transition:filter .6s var(--ease)}
 .look.on{height:86%}.look.on img{filter:none}
@@ -151,7 +151,7 @@ dialog .ft{padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));border
 @media(max-width:900px){
  :root{--head:60px}
  header.top{gap:16px}.logo svg{height:40px}header.top nav{gap:18px}header.top nav a.x{display:none}
- .look{height:min(46%,62vw)}.look.on{height:min(74%,98vw)}.mark{left:50%;width:150vw;top:42%}
+ .look{height:min(46%,62vw)}.look.on{height:min(74%,98vw)}.mark{top:3%;height:20%;max-width:46vw}
  .bar{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding-block:16px 12px}.bar .price{text-align:right}.bar .btn{grid-column:1;justify-self:start}.bar .step{grid-column:2}
  #fit .say,.dress,.pick{grid-column:1/-1}.dress{height:min(150vw,820px);margin-block:20px 24px}
  .rail button{flex-basis:76%}.rail button:first-child{margin-left:12%}.rail button:last-child{margin-right:12%}
